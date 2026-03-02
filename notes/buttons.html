@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>interval</title>
+</head>
+<body>
+
+<!-- this will delay an action after 3 seconds. -->
+    <h1>Expect an alert in 3 seconds after page loads.</h1>
+
+
+<!-- this will  -->
+    <h2>What time is it?</h2>
+    <p id="time"></p>
+
+
+
+<button id="button">Click here!</button>
+
+<script>
+// create an action or time for the button to perform it. (this is a key part of the function feature)
+    let button = document.querySelector('#button');
+
+    button.addEventListener('click', function() {
+        alert('the button was clicked!')
+    })
+
+// every part of this code will need an action to complete everything else.
+
+
+// setInterval is basically a set timeout for two arguments.
+    let timeElement = document.querySelector('#time');
+    setInterval(function() {
+        let date = Date()
+        timeElement.innerText = date
+    }, 1000 ) // in milliseconds once again. this will update the time overtime.
+
+// the arrow notation version.
+    setInterval( dates => {
+        let date = Date()
+        timeElement.innerText = date
+    }, 1000 )
+</script>
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Blood Supply</title>
+</head>
+<body>
+
+<h1>Blood Supply Checker</h1>
+
+<label for="abo-check">ABO Blood Group: </label>
+<div>
+<select id="abo-group">
+  <option>A</option>
+  <option>B</option>
+  <option>AB</option>
+  <option>O</option>
+</select>
+</div>
+
+
+<div>
+<label for="rh-labels">Rh Group: </label>
+<select id="rh-labels">
+  <option value="positive">Positive</option>
+  <option value="negative">Negative</option>
+</select>
+</div>
+<div>
+  <p id="rh-results"></p>
+</div>
+<button id="request-blood-supply">Check bloody supply</button>
+<script>
+
+  //https://blood-group-api.wl.r.appspot.com/api/blood_units_by_group?group=Anegative
+
+let requestBloodSupplyButton = document.querySelector('#request-blood-supply')
+
+let aboSelect = document.querySelector('#abo-group')
+let rhSelect = document.querySelector('#rh-labels')
+let resultsSelect = document.querySelector('#rh-results')
+  requestBloodSupplyButton.addEventListener('click', function() {
+    alert('Checking results!')
+
+
+
+  let aboGroup = aboSelect.value
+  let rhGroup = rhSelect.value
+  console.log(aboGroup + rhGroup)
+
+// this will display + or - next to the blood type.
+  let rhSign
+
+      if (rhGroup === 'positive') {
+          rhSign = '+'
+      }else {
+          rhSign = '-'
+      }
+
+
+// this is the url for the blood type project.
+  let url = 'https://blood-group-api.wl.r.appspot.com/api/blood_units_by_group?group=' + aboGroup + rhGroup
+  console.log(url)
+    fetch(url)
+        .then(function(response) {
+// always using the response to see if it returns any data.
+    let jsonPromise = response.json()
+    return jsonPromise
+
+    }).then(function(jsonData) {
+      console.log(jsonData)
+      let availability = jsonData.blood_availability // focusing on the availability and units.
+      console.log(availability)
+
+      let unitsAvailable = availability.units_available
+      console.log(unitsAvailable)
+
+// this will result the text below the button.
+      resultsSelect.innerHTML = `There are ${unitsAvailable} units of ${aboGroup}${rhSign}  available.`
+    }).catch(error => {
+        console.log(error)
+        alert('Sorry, an error occured on the screen. Check console.log') // this will catch any errors in the console.
+    })
+
+  })
+</script>
+
+
+
+</body>
+</html>

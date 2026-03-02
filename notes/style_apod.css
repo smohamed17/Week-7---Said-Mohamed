@@ -1,0 +1,20 @@
+body{
+    background: black;
+    color: white;
+    font-family: "Courier New", Courier, monospace;
+}
+
+
+
+#apod-image{
+    width: 100%;
+    height: auto;
+    padding: 5px;
+    display: none; /* this will hide the image from the page*/
+}
+
+#apod-video{
+    width: 960px;
+    height: 540px;
+    display:none;
+}
